@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0C10;
+      color: #F0F2F7;
+      line-height: 1.6;
+      padding: 3rem 1.5rem;
+      overflow-x: hidden;
+    }
+
+    .how-it-works {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      color: #F0F2F7;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 1.125rem;
+      color: #6B7280;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+      line-height: 1.7;
+    }
+
+    .steps-container {
+      display: flex;
+      flex-direction: row;
+      gap: 2.5rem;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .step-card {
+      flex: 1;
+      min-width: 260px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: left;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: cardEnter 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .step-card:nth-child(1) { animation-delay: 0.1s; }
+    .step-card:nth-child(2) { animation-delay: 0.2s; }
+    .step-card:nth-child(3) { animation-delay: 0.3s; }
+
+    .step-card:hover {
+      border-color: rgba(0, 229, 160, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .step-card:hover .step-number {
+      background-color: #00E5A0;
+      color: #0A0C10;
+      box-shadow: 0 0 20px rgba(0, 229, 160, 0.4);
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background-color: rgba(0, 229, 160, 0.15);
+      border: 2px solid rgba(0, 229, 160, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #00E5A0;
+      margin-bottom: 1.25rem;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .step-icon {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: #F0F2F7;
+    }
+
+    .step-description {
+      font-size: 0.975rem;
+      color: #6B7280;
+      line-height: 1.7;
+    }
+
+    .step-card:nth-child(2) .step-number {
+      animation-delay: 0.1s;
+    }
+
+    .step-card:nth-child(3) .step-number {
+      animation-delay: 0.2s;
+    }
+
+    .connectors {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .connector-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #00E5A0;
+      border-radius: 50%;
+      opacity: 0;
+      animation: pulseDot 1.5s ease-in-out infinite;
+    }
+
+    .connector-dot:nth-child(1) { animation-delay: 0s; }
+    .connector-dot:nth-child(2) { animation-delay: 0.5s; }
+    .connector-dot:nth-child(3) { animation-delay: 1s; }
+
+    .connector-line {
+      position: absolute;
+      top: 50%;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: linear-gradient(90deg, 
+        rgba(0, 229, 160, 0.2) 0%, 
+        rgba(0, 229, 160, 0.4) 50%, 
+        rgba(0, 229, 160, 0.2) 100%);
+      transform: translateY(-50%);
+      z-index: 0;
+      opacity: 0;
+      animation: fadeInLine 0.6s ease-out 0.5s forwards;
+      background-size: 200% 100%;
+      animation: linePulse 2s ease-in-out infinite;
+    }
+
+    .connector-line::before,
+    .connector-line::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background-color: #00E5A0;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(0, 229, 160, 0.6);
+    }
+
+    .connector-line::before { left: -3px; }
+    .connector-line::after { right: -3px; }
+
+    .card-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+
+    @keyframes linePulse {
+      0% {
+        background-position: 100% 0;
+      }
+      100% {
+        background-position: 0 0;
+      }
+    }
+
+    @keyframes fadeInLine {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .steps-container {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .connectors,
+      .connector-line {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 1.75rem;
+      }
+
+      .step-card {
+        width: 100%;
+        max-width: 400px;
+        animation: cardEnter 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      .step-card:nth-child(1) { animation-delay: 0.1s; }
+      .step-card:nth-child(2) { animation-delay: 0.2s; }
+      .step-card:nth-child(3) { animation-delay: 0.3s; }
+    }
+
+    .background-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.03;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 1) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="background-grid"></div>
+
+  <section class="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Three simple steps to forecast your SaaS growth with AI-powered precision</p>
+
+    <div class="steps-container">
+      <div class="connector-line"></div>
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+      <div class="connector-dot"></div>
+
+      <div class="card-wrapper">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon">🔗</div>
+          <h3 class="step-title">Connect Your Data</h3>
+          <p class="step-description">Link your Stripe, metrics, and historical data for comprehensive forecasting</p>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon">🧠</div>
+          <h3 class="step-title">Get Predictions</h3>
+          <p class="step-description">AI analyzes benchmarks and real-time metrics to generate accurate forecasts</p>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon">📊</div>
+          <h3 class="step-title">Stress-Test Spend</h3>
+          <p class="step-description">Model headcount, runway, and growth scenarios to plan with confidence</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
